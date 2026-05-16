@@ -6,7 +6,7 @@ import java.awt.event.ActionListener;
 import java.text.DecimalFormat;
 
 /**
- * A simple scientific calculator implemented with Swing. test 123
+ * A simple scientific calculator implemented with Swing.
  * - Supports basic binary operations (+, -, *, /, ^)
  * - Supports unary functions (sin, cos, tan, sqrt, log10, ln, +/-)
  * - Provides Clear (C) and Backspace
