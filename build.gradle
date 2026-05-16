@@ -1,0 +1,36 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:6.0.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+application {
+    // Gradle 7+ style
+    mainClass.set('org.example.Main')
+}
+
+// Convenience task to open the GUI application
+tasks.register('openApp', JavaExec) {
+    group = 'application'
+    description = 'Launch the Scientific Calculator GUI'
+    classpath = sourceSets.main.runtimeClasspath
+    // Use provider-backed property for modern Gradle
+    mainClass.set('org.example.Main')
+}
+
